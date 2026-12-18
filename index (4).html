@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبتي | مكتبة إلكترونية للكتب والتوزيع</title>
+<meta name="description" content="مكتبتي: مكتبة إلكترونية لبيع وتوصيل الكتب والروايات في أمدرمان وبحري والخرطوم.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { cairo: ['Cairo','sans-serif'] },
+  colors: { navy:'#0b1626', navy2:'#111f35', gold:'#c9a24a', gold2:'#e6c677', cream:'#f7f3ea' }
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:#f7f3ea;color:#0b1626}
+  .hero{background:
+    linear-gradient(90deg,rgba(11,22,38,.55),rgba(11,22,38,.97) 70%),
+    radial-gradient(circle at 20% 30%,rgba(201,162,74,.25),transparent 45%),
+    #0b1626}
+  .pattern{background-image:
+    repeating-linear-gradient(45deg,rgba(201,162,74,.07) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(-45deg,rgba(201,162,74,.07) 0 1px,transparent 1px 22px)}
+  .btn-gold{background:linear-gradient(135deg,#e6c677,#c9a24a);color:#0b1626;font-weight:700;transition:.2s}
+  .btn-gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .card{transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,22,38,.15)}
+  .cover{aspect-ratio:2/3}
+  .frame{border:1px solid rgba(201,162,74,.55);outline:1px solid rgba(201,162,74,.25);outline-offset:-8px}
+  .tab.active{color:#c9a24a;border-bottom:2px solid #c9a24a}
+  select,input,textarea{font-family:inherit}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="bg-navy sticky top-0 z-50 border-b border-gold/30">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2">
+      <img src="logo.png" alt="شعار مكتبتي" class="h-11 w-11 rounded-full object-cover border border-gold/60">
+      <span class="text-gold2 font-black text-xl">مكتبتي</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-white/90">
+      <a class="text-gold" href="#top">الرئيسية</a>
+      <a class="hover:text-gold" href="#books">الكتب</a>
+      <a class="hover:text-gold" href="#services">خدماتنا</a>
+      <a class="hover:text-gold" href="#stats">عن المكتبة</a>
+      <a class="hover:text-gold" href="#contact">تواصل معنا</a>
+    </nav>
+    <a href="#contact" class="btn-gold hidden md:inline-block px-4 py-2 rounded-lg text-sm">اطلب استشارة</a>
+    <button id="menuBtn" class="md:hidden text-gold text-3xl" aria-label="القائمة">☰</button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-navy2 px-4 pb-4 text-white/90 space-y-3">
+    <a class="block pt-3" href="#top">الرئيسية</a>
+    <a class="block" href="#books">الكتب</a>
+    <a class="block" href="#services">خدماتنا</a>
+    <a class="block" href="#stats">عن المكتبة</a>
+    <a class="block" href="#contact">تواصل معنا</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero pattern relative">
+  <div class="max-w-6xl mx-auto px-4 pt-16 pb-36 md:pb-40">
+    <p class="text-gold2/80 mb-3">وجهتك الثقافية لعالم القراءة</p>
+    <h1 class="text-white text-3xl md:text-5xl font-black leading-snug">اكتشف كتابك المفضل<br><span class="text-gold">بأرقى العناوين</span></h1>
+    <p class="text-white/70 mt-4 max-w-lg leading-8">مجموعة حصرية من الروايات والكتب الفكرية والأدبية الأكثر مبيعاً وتأثيراً، مع توصيل لأمدرمان وبحري والخرطوم.</p>
+  </div>
+</section>
+
+<!-- SEARCH BOX -->
+<section class="max-w-4xl mx-auto px-4 -mt-28 md:-mt-32 relative z-10">
+  <div class="bg-white rounded-2xl shadow-xl p-4 md:p-5">
+    <div class="flex gap-5 border-b mb-4 text-sm font-semibold text-gray-500">
+      <button class="tab active pb-2" data-mode="all">شراء</button>
+      <button class="tab pb-2" data-mode="borrow">إعارة</button>
+      <button class="tab pb-2" data-mode="new">إصدارات جديدة</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <input id="q" type="search" placeholder="اسم الكتاب أو المؤلف" class="border rounded-lg px-3 py-3 text-sm focus:outline-none focus:border-gold">
+      <select id="cat" class="border rounded-lg px-3 py-3 text-sm bg-white focus:outline-none focus:border-gold">
+        <option value="">التصنيف / النوع</option>
+        <option>رواية</option><option>فكر</option><option>أدب</option><option>تنمية</option>
+      </select>
+      <select id="price" class="border rounded-lg px-3 py-3 text-sm bg-white focus:outline-none focus:border-gold">
+        <option value="">السعر / الطبعة</option>
+        <option value="0-10">أقل من 10$</option>
+        <option value="10-15">10$ – 15$</option>
+        <option value="15-999">أكثر من 15$</option>
+      </select>
+      <button id="searchBtn" class="btn-gold rounded-lg py-3 text-sm">🔍 ابحث عن كتاب</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-2xl md:text-3xl font-black text-center">أحدث الكتب والروايات المميزة</h2>
+  <p class="text-center text-gray-500 mt-2 mb-10 text-sm">نخبة من الروايات والكتب الأكثر طلباً وقراءة</p>
+  <div id="grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto"></div>
+  <p id="empty" class="hidden text-center text-gray-500 py-10">لا توجد كتب مطابقة لبحثك، جرّب كلمات أخرى.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="bg-[#efe8d8] pattern py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-2xl md:text-3xl font-black text-center">خدماتنا</h2>
+    <p class="text-center text-gray-600 mt-2 mb-10 text-sm">حلول متكاملة تضمن تجربة قراءة والتقاء استثنائية</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="card bg-white rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">🚚</div><h3 class="font-bold mb-1">خدمة التوصيل</h3>
+        <p class="text-xs text-gray-500 leading-6">توصيل الكتب إلى باب بيتك في أمدرمان وبحري والخرطوم.</p></div>
+      <div class="card bg-white rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">📓</div><h3 class="font-bold mb-1">الإضافات</h3>
+        <p class="text-xs text-gray-500 leading-6">نوت بوك أنيق يرافق كتابك لتدوين أفكارك واقتباساتك.</p></div>
+      <div class="card bg-white rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">🕗</div><h3 class="font-bold mb-1">مواعيد العمل</h3>
+        <p class="text-xs text-gray-500 leading-6">من 8 صباحاً حتى 8 مساءً، نستقبل طلباتك يومياً.</p></div>
+      <div class="card bg-white rounded-xl p-5 text-center">
+        <div class="text-4xl mb-3">💰</div><h3 class="font-bold mb-1">الأسعار</h3>
+        <p class="text-xs text-gray-500 leading-6">أسعار واضحة ومناسبة، تبدأ من 60$ للباقات والخدمات.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="bg-navy2 py-12">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="frame rounded-lg py-8 px-4 grid grid-cols-3 gap-4 text-center">
+      <div><div class="text-gold text-3xl md:text-5xl font-black" data-count="15">0</div><div class="text-white font-semibold mt-1 text-sm">عام من الخبرة</div></div>
+      <div><div class="text-gold text-3xl md:text-5xl font-black" data-count="1500" data-plus="1">0</div><div class="text-white font-semibold mt-1 text-sm">قارئ مختلف</div></div>
+      <div><div class="text-gold text-3xl md:text-5xl font-black" data-count="240" data-plus="1">0</div><div class="text-white font-semibold mt-1 text-sm">عنوان وإصدار</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="max-w-4xl mx-auto px-4 py-16">
+  <div class="bg-navy frame rounded-xl p-6 md:p-10 text-center">
+    <h2 class="text-white text-2xl md:text-3xl font-black leading-relaxed">هل تبحث عن كتابك القادم؟<br>احصل على استشارة قرائية مجانية الآن</h2>
+    <p class="text-white/60 text-sm mt-3 mb-8">تواصل معنا وسنساعدك في اختيار الكتاب الأنسب لك</p>
+    <form id="form" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-right">
+      <input id="fname" required placeholder="الاسم الكامل" class="rounded-lg px-3 py-3 text-sm bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none focus:border-gold">
+      <input id="fphone" required type="tel" placeholder="رقم الهاتف" class="rounded-lg px-3 py-3 text-sm bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none focus:border-gold">
+      <select id="fbook" class="rounded-lg px-3 py-3 text-sm bg-white/10 text-white border border-white/20 focus:outline-none focus:border-gold">
+        <option value="" class="text-black">استشارة عامة (بدون كتاب محدد)</option>
+      </select>
+      <select id="farea" class="rounded-lg px-3 py-3 text-sm bg-white/10 text-white border border-white/20 focus:outline-none focus:border-gold">
+        <option class="text-black">أمدرمان</option><option class="text-black">بحري</option><option class="text-black">الخرطوم</option>
+      </select>
+      <textarea id="fmsg" rows="1" placeholder="ملاحظات (اختياري)" class="md:col-span-2 rounded-lg px-3 py-3 text-sm bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none focus:border-gold"></textarea>
+      <button class="btn-gold rounded-lg py-3 md:col-span-3">أرسل عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-navy text-white/80 border-t-2 border-gold">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <img src="logo.png" alt="شعار مكتبتي" class="h-12 w-12 rounded-full object-cover border border-gold/60">
+        <span class="text-gold2 font-black text-xl">مكتبتي</span>
+      </div>
+      <p class="leading-7 text-white/60">مكتبة إلكترونية للكتب والتوزيع في أمدرمان وبحري والخرطوم.</p>
+    </div>
+    <div>
+      <h4 class="text-gold font-bold mb-3">روابط سريعة</h4>
+      <ul class="space-y-2"><li><a href="#books">الكتب</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#stats">عن المكتبة</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
+    </div>
+    <div>
+      <h4 class="text-gold font-bold mb-3">تواصل معنا</h4>
+      <ul class="space-y-2">
+        <li>📞 <a href="tel:0994805355" dir="ltr">0994805355</a></li>
+        <li>💬 <a href="https://wa.me/249994805355" target="_blank" rel="noopener">واتساب</a></li>
+        <li>✉️ <a href="mailto:ayaedriss28@gmail.com" dir="ltr">ayaedriss28@gmail.com</a></li>
+        <li>📍 أمدرمان – بحري – الخرطوم</li>
+        <li>🕗 8 صباحاً – 8 مساءً</li>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center text-xs text-white/40 border-t border-white/10 py-4">جميع الحقوق محفوظة © مكتبتي 2026</div>
+</footer>
+
+<script>
+const WA = "249994805355";
+const books = [
+  {id:1,title:"الأسود يليق بك",author:"أحلام مستغانمي",cat:"رواية",price:12,pub:"دار نوفل",ed:"طبعة 5",badges:["جديد","الأكثر مبيعاً"],mode:["new"],c:"#5a1f2b,#c9a24a"},
+  {id:2,title:"قواعد العشق الأربعون",author:"إليف شافاق",cat:"رواية",price:14,pub:"دار الآداب",ed:"طبعة 9",badges:["الأكثر مبيعاً"],mode:["borrow"],c:"#1f4a5a,#e6c677"},
+  {id:3,title:"الأيام",author:"طه حسين",cat:"أدب",price:9,pub:"دار المعارف",ed:"طبعة 12",badges:["كلاسيكي"],mode:["borrow"],c:"#3a3a2a,#c9a24a"},
+  {id:4,title:"فن اللامبالاة",author:"مارك مانسون",cat:"تنمية",price:16,pub:"دار الفكر",ed:"طبعة 3",badges:["جديد"],mode:["new"],c:"#2a2a4a,#e6c677"}
+];
+const grid=document.getElementById('grid'), sel=document.getElementById('fbook');
+let mode='all';
+
+books.forEach(b=>{const o=document.createElement('option');o.value=b.title;o.textContent=b.title;o.className='text-black';sel.appendChild(o)});
+
+function render(list){
+  grid.innerHTML='';
+  document.getElementById('empty').classList.toggle('hidden',list.length>0);
+  list.forEach(b=>{
+    const [c1,c2]=b.c.split(',');
+    grid.insertAdjacentHTML('beforeend',`
+    <article class="card bg-white rounded-xl p-4 flex gap-4">
+      <div class="cover w-28 shrink-0 rounded-md shadow-md flex items-center justify-center text-center p-2 font-black text-white leading-snug" style="background:linear-gradient(160deg,${c1},${c2});border-inline-start:6px solid rgba(0,0,0,.25)">${b.title}</div>
+      <div class="flex-1 flex flex-col">
+        <div class="flex gap-1 flex-wrap mb-1">${b.badges.map(x=>`<span class="text-[11px] px-2 py-0.5 rounded bg-green-600 text-white">${x}</span>`).join('')}</div>
+        <h3 class="font-bold">${b.title}</h3>
+        <p class="text-sm text-gray-500">${b.author}</p>
+        <p class="text-gold font-black text-lg my-1">${b.price}$</p>
+        <p class="text-xs text-gray-500 mb-3">${b.pub} | ${b.ed} | ${b.cat}</p>
+        <div class="mt-auto flex gap-2">
+          <button onclick="book('${b.title}')" class="flex-1 border border-gold text-[#8a6a1c] hover:bg-gold hover:text-navy rounded-lg py-2 text-sm font-bold transition">احجز كتابك الآن</button>
+          <a href="https://wa.me/${WA}?text=${encodeURIComponent('مرحباً، أرغب بحجز كتاب: '+b.title)}" target="_blank" rel="noopener" class="w-10 grid place-items-center rounded-lg bg-green-600 text-white" title="واتساب">💬</a>
+        </div>
+      </div>
+    </article>`);
+  });
+}
+
+function filter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const cat=document.getElementById('cat').value;
+  const pr=document.getElementById('price').value;
+  render(books.filter(b=>{
+    if(q && !(b.title+' '+b.author+' '+b.pub).toLowerCase().includes(q)) return false;
+    if(cat && b.cat!==cat) return false;
+    if(pr){const [a,z]=pr.split('-').map(Number); if(b.price<a||b.price>=z) return false;}
+    if(mode!=='all' && !b.mode.includes(mode)) return false;
+    return true;
+  }));
+}
+['q','cat','price'].forEach(id=>document.getElementById(id).addEventListener('input',filter));
+document.getElementById('searchBtn').onclick=()=>{filter();document.getElementById('books').scrollIntoView()};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');mode=t.dataset.mode;filter();
+});
+
+function book(title){
+  sel.value=title;
+  document.getElementById('contact').scrollIntoView();
+  setTimeout(()=>document.getElementById('fname').focus({preventScroll:true}),600);
+}
+
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  let msg=`مرحباً مكتبتي،%0Aالاسم: ${encodeURIComponent(v('fname'))}%0Aالهاتف: ${encodeURIComponent(v('fphone'))}%0Aالمنطقة: ${encodeURIComponent(v('farea'))}`;
+  msg+= v('fbook') ? `%0Aالكتاب: ${encodeURIComponent(v('fbook'))}` : `%0Aالطلب: استشارة قرائية مجانية`;
+  if(v('fmsg')) msg+=`%0Aملاحظات: ${encodeURIComponent(v('fmsg'))}`;
+  window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');
+});
+
+document.getElementById('menuBtn').onclick=()=>document.getElementById('mobileMenu').classList.toggle('hidden');
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>document.getElementById('mobileMenu').classList.add('hidden'));
+
+// counters
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return; io.unobserve(en.target);
+  const el=en.target, end=+el.dataset.count, plus=el.dataset.plus; let n=0;
+  const step=Math.max(1,Math.ceil(end/60));
+  const t=setInterval(()=>{n=Math.min(end,n+step);el.textContent=(plus?'+':'')+n.toLocaleString('en');if(n>=end)clearInterval(t)},25);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+
+render(books);
+</script>
+</body>
+</html>
